@@ -1,0 +1,25 @@
+@{
+    ViewData["Title"] = "Log In";
+}
+
+<h1>Log In</h1>
+<p id="loginIntro">Welcome back! Please enter your account details below:</p>
+<form method="post" asp-controller="Home" asp-action="Login" id="loginForm">
+    <label>
+        Email:
+        <input type="email" name="email" id="loginEmail" placeholder="mail@example.com" required />
+    </label>
+    <br />
+    <label>
+        Password:
+        <input type="password" name="pwd" id="loginPassword" required />
+    </label>
+    <br />
+    <p id="loginError"></p>
+    <input type="submit" value="Log In" />
+    <input type="reset" value="Reset" />
+</form>
+<p>
+    Don't have an account?
+    <a asp-controller="Home" asp-action="Signup">Sign Up</a>
+</p>

@@ -1,0 +1,195 @@
+body {
+    background-color: #f4f7fb;
+    font-family: Arial, sans-serif;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+nav {
+    background-color: #2e7d32;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+main {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+h1,
+h2 {
+    color: #2e7d32;
+}
+
+p {
+    line-height: 1.6;
+}
+footer {
+    background-color: #2e7d32;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+footer a {
+    color: white;
+}
+main a {
+    color: #2e7d32;
+}
+
+main a:hover {
+    color: #f9a825;
+}
+input {
+    padding: 10px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+button {
+    background-color: #2e7d32;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+input[type="submit"],
+input[type="reset"] {
+    background-color: #2e7d32;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+@media (max-width: 600px) {
+    nav ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 10px;
+        gap: 8px 15px;
+    }
+
+    nav a {
+        white-space: nowrap;
+    }
+}
+input[type="email"],
+input[type="password"],
+input[type="text"] {
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    font-size: 16px;
+}
+
+input[type="email"],
+input[type="password"],
+input[type="text"] {
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: white;
+}
+input[type="date"],
+select {
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: white;
+    font-size: 16px;
+}
+
+body.dark-mode {
+    background-color: #1f1f1f;
+    color: white;
+}
+
+body.dark-mode #signupForm,
+body.dark-mode #loginForm {
+    background-color: #2d2d2d;
+}
+
+body.dark-mode #signupError,
+body.dark-mode #loginError {
+    color: #ff9999;
+}
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+nav a:hover {
+    color: #f9a825;
+}
+
+h1 {
+    text-shadow: 2px 2px 3px #c8e6c9;
+}
+
+.card {
+    position: relative;
+    z-index: 1;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 2px 2px 8px #bbb;
+    padding: 10px 20px;
+    margin: 25px 0;
+}
+
+.badge {
+    position: absolute;
+    top: -12px;
+    right: 20px;
+    z-index: 2;
+    background-color: #f9a825;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-weight: bold;
+}
+
+body.dark-mode .card {
+    background-color: #2d2d2d;
+    border-color: #444;
+    box-shadow: 2px 2px 8px #000;
+}
+
+body.dark-mode table {
+    background-color: #2d2d2d;
+    border-color: #444;
+    box-shadow: 3px 3px 10px #000;
+}
+
+body.dark-mode h1 {
+    text-shadow: none;
+}
+
+nav button {
+    background-color: transparent;
+    padding: 0;
+    font-size: 20px;
+    margin-left: auto;
+}

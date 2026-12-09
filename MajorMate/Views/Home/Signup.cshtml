@@ -1,0 +1,62 @@
+@{
+    ViewData["Title"] = "Sign Up";
+}
+
+<h1>Sign Up</h1>
+<p id="signupIntro">Happy to have you with us! Please fill out the form below to create your account:</p>
+<form method="post" asp-controller="Home" asp-action="Signup" id="signupForm">
+    <label>
+        Full Name:
+        <input type="text" name="fullname" id="fullname" placeholder="Ahmed Hassan" required />
+    </label>
+    <br />
+    <label>
+        Email:
+        <input type="email" name="email" id="email" placeholder="mail@example.com" required />
+    </label>
+    <br />
+    <label>
+        Password:
+        <input type="password" name="pwd" id="password" required />
+    </label>
+    <br />
+    <label>
+        Confirm Password:
+        <input type="password" name="confirmPwd" id="confirmPassword" required />
+    </label>
+    <br />
+    <label>
+        Date of Birth:
+        <input type="date" name="dob" id="dob" />
+    </label>
+    <br />
+    Gender:
+    <br />
+    <label>
+        <input type="radio" name="gender" value="male" required />
+        Male
+    </label>
+    <br />
+    <label>
+        <input type="radio" name="gender" value="female" />
+        Female
+    </label>
+    <br />
+    <label>
+        Major:
+        <select name="major">
+            <option value="cs">Computer Science</option>
+            <option value="it">Information Technology</option>
+            <option value="is">Information Systems</option>
+            <option value="other">Not sure yet</option>
+        </select>
+    </label>
+    <br />
+    <p id="signupError"></p>
+    <input type="submit" value="Sign Up" />
+    <input type="reset" value="Reset" />
+</form>
+<p>
+    Already have an account?
+    <a asp-controller="Home" asp-action="Login">Log In</a>
+</p>
