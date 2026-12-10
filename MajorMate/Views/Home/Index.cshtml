@@ -11,6 +11,21 @@
         Many students including us struggle with finding the right major for ourselves and mostly just pick
         one based on what our parents want or what people say and might end up with a major we don't like.
     </p>
+    @if (ViewBag.lastQuizResult != null)
+    {
+        <p>
+            Your last quiz result: <strong>@ViewBag.lastQuizResult</strong>
+            (<a asp-controller="Quiz" asp-action="Index">Retake the quiz</a> |
+            <a asp-controller="Quiz" asp-action="Clear">Clear result</a>)
+        </p>
+    }
+    else
+    {
+        <p>
+            Not sure which major fits you?
+            <a asp-controller="Quiz" asp-action="Index">Take our quiz</a>
+        </p>
+    }
 </section>
 <section id="solution">
     <h2>Our Solution</h2>
@@ -42,13 +57,22 @@
         // Time Greeting
         let hour = new Date().getHours();
         let greeting = document.getElementById("greeting");
+        let name = "@ViewBag.username"; // empty if not logged in
+        let text = "";
 
         if (hour < 12) {
-            greeting.textContent = "Good morning!";
+            text = "Good morning";
         } else if (hour < 18) {
-            greeting.textContent = "Good afternoon!";
+            text = "Good afternoon";
         } else {
-            greeting.textContent = "Good evening!";
+            text = "Good evening";
         }
+
+        // add the name if the user is logged in
+        if (name != "") {
+            text = text + ", " + name;
+        }
+
+        greeting.textContent = text + "!";
     </script>
 }

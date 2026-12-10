@@ -130,7 +130,8 @@ body.dark-mode #loginForm {
 }
 
 body.dark-mode #signupError,
-body.dark-mode #loginError {
+body.dark-mode #loginError,
+body.dark-mode #quizError {
     color: #ff9999;
 }
 nav {
@@ -192,4 +193,11 @@ nav button {
     padding: 0;
     font-size: 20px;
     margin-left: auto;
+}
+
+/* server error messages */
+#signupError,
+#loginError,
+#quizError {
+    color: red;
 }

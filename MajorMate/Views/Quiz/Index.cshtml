@@ -1,0 +1,69 @@
+@{
+    ViewData["Title"] = "Quiz";
+}
+
+<h1>Which Major Fits You?</h1>
+<p>Answer these 6 quick questions and we will tell you which major matches you the most.</p>
+
+<p id="quizError">@ViewBag.Error</p>
+
+<form method="post" asp-controller="Quiz" asp-action="Index" id="quizForm">
+    <section class="card">
+        <h2>Part 1: Interests</h2>
+
+        <p><strong>1. What do you like working with the most?</strong></p>
+        <label><input type="radio" name="q1" value="is" /> People</label>
+        <br />
+        <label><input type="radio" name="q1" value="cs" /> Numbers</label>
+        <br />
+        <label><input type="radio" name="q1" value="it" /> Computers and devices</label>
+        <br />
+        <label><input type="radio" name="q1" value="cs" /> Building things like apps and games</label>
+
+        <p><strong>2. What would you rather do in your free time?</strong></p>
+        <label><input type="radio" name="q2" value="cs" /> Make a small game or app</label>
+        <br />
+        <label><input type="radio" name="q2" value="it" /> Fix a laptop or set up the home Wi-Fi</label>
+        <br />
+        <label><input type="radio" name="q2" value="is" /> Plan a small business or a project</label>
+    </section>
+
+    <section class="card">
+        <h2>Part 2: Skills</h2>
+
+        <p><strong>3. What are you good at?</strong></p>
+        <label><input type="radio" name="q3" value="cs" /> Math</label>
+        <br />
+        <label><input type="radio" name="q3" value="is" /> Writing and talking to people</label>
+        <br />
+        <label><input type="radio" name="q3" value="it" /> Solving problems with my hands</label>
+
+        <p><strong>4. Which school subject do you like the most?</strong></p>
+        <label><input type="radio" name="q4" value="cs" /> Math</label>
+        <br />
+        <label><input type="radio" name="q4" value="it" /> Computer</label>
+        <br />
+        <label><input type="radio" name="q4" value="is" /> Business or Management</label>
+    </section>
+
+    <section class="card">
+        <h2>Part 3: Work Style</h2>
+
+        <p><strong>5. How do you like to work?</strong></p>
+        <label><input type="radio" name="q5" value="is" /> Office work with meetings and planning</label>
+        <br />
+        <label><input type="radio" name="q5" value="it" /> With a team, keeping systems running</label>
+        <br />
+        <label><input type="radio" name="q5" value="cs" /> Alone, focusing on a hard problem</label>
+
+        <p><strong>6. Which job sounds the best to you?</strong></p>
+        <label><input type="radio" name="q6" value="cs" /> Software Developer</label>
+        <br />
+        <label><input type="radio" name="q6" value="it" /> Network or Security Engineer</label>
+        <br />
+        <label><input type="radio" name="q6" value="is" /> Business or Systems Analyst</label>
+    </section>
+
+    <input type="submit" value="See My Result" />
+    <input type="reset" value="Reset" />
+</form>

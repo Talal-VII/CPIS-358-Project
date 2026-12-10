@@ -1,0 +1,31 @@
+@{
+    ViewData["Title"] = "Account";
+    var cookies = Context.Request.Cookies;
+}
+
+<h1>Account Information</h1>
+
+<section class="card">
+    <h2>Cookie Values</h2>
+    <ul>
+        @foreach (var c in cookies)
+        {
+            <li>@c.Key : @c.Value</li>
+        }
+    </ul>
+</section>
+
+<section class="card">
+    <h2>Session Values</h2>
+    @if (ViewBag.sessionUserName != null)
+    {
+        <ul>
+            <li>username : @ViewBag.sessionUserName</li>
+            <li>email : @ViewBag.sessionEmail</li>
+        </ul>
+    }
+    else
+    {
+        <p>You are not logged in, so there are no session values yet.</p>
+    }
+</section>
