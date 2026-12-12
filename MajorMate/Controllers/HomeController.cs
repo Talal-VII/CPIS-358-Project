@@ -81,19 +81,24 @@ public class HomeController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult Login(string email, string pwd)
+    [HttpPost]
+    public IActionResult Login(string email, string pwd, [FromServices] MajorMateDbContext db)
     {
-        // TODO: check the User table here when the database is ready
-        // for now we only have one test user
-        if (email == "test@test.com" && pwd == "12345678")
+        var address = email?.Trim().ToLowerInvariant();
+        var user = db.Users.FirstOrDefault(u => u.Email == address);
+        var hasher = new Microsoft.AspNetCore.Identity.PasswordHasher<MajorMate.Models.User>();
+
+        if (user == null || string.IsNullOrEmpty(pwd) ||
+            hasher.VerifyHashedPassword(user, user.PasswordHash, pwd) ==
+                Microsoft.AspNetCore.Identity.PasswordVerificationResult.Failed)
         {
-            SetSession("username", "Test User");
-            SetSession("email", email);
-            return RedirectToAction("Index");
+            ViewBag.Error = "Wrong email or password.";
+            return View();
         }
 
-        ViewBag.Error = "Wrong email or password.";
-        return View();
+        SetSession("username", user.Name);
+        SetSession("email", user.Email);
+        return RedirectToAction("Index");
     }
 
     [HttpGet]
@@ -104,33 +109,33 @@ public class HomeController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult Signup(string fullname, string email, string pwd, string confirmPwd)
+    public IActionResult Signup(string fullname, string email, string pwd, string confirmPwd,
+        [FromServices] MajorMateDbContext db)
     {
-        if (fullname == null || fullname.Trim() == "")
+        var address = email?.Trim().ToLowerInvariant();
+
+        if (string.IsNullOrWhiteSpace(fullname) || string.IsNullOrWhiteSpace(address) ||
+            string.IsNullOrEmpty(pwd) || pwd.Length < 8 || pwd != confirmPwd)
         {
-            ViewBag.Error = "Please enter your name.";
-        }
-        else if (email == null)
-        {
-            ViewBag.Error = "Please enter your email.";
-        }
-        else if (pwd == null || pwd.Length < 8)
-        {
-            ViewBag.Error = "Password must be at least 8 characters.";
-        }
-        else if (pwd != confirmPwd)
-        {
-            ViewBag.Error = "Passwords do not match.";
-        }
-        else
-        {
-            // TODO: save to User table when the database is ready
-            SetSession("username", fullname);
-            SetSession("email", email);
-            return RedirectToAction("Index");
+            ViewBag.Error = "Enter your name and email, and use matching passwords of at least 8 characters.";
+            return View();
         }
 
-        return View();
+        if (db.Users.Any(u => u.Email == address))
+        {
+            ViewBag.Error = "This email is already registered.";
+            return View();
+        }
+
+        var user = new MajorMate.Models.User { Name = fullname.Trim(), Email = address };
+        var hasher = new Microsoft.AspNetCore.Identity.PasswordHasher<MajorMate.Models.User>();
+        user.PasswordHash = hasher.HashPassword(user, pwd);
+        db.Users.Add(user);
+        db.SaveChanges();
+
+        SetSession("username", user.Name);
+        SetSession("email", user.Email);
+        return RedirectToAction("Index");
     }
 
     public IActionResult Logout()

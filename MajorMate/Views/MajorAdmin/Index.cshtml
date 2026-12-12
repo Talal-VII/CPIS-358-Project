@@ -1,0 +1,58 @@
+@model IReadOnlyList<MajorMate.Models.Major>
+@{
+    ViewData["Title"] = "Manage Majors";
+    var signedIn = Context.Session.TryGetValue("email", out _);
+}
+<h1>Manage Majors</h1>
+
+<form asp-action="Index" method="get">
+    <label for="q">Search by name</label>
+    <input id="q" name="q" value="@ViewBag.Query" />
+    <button type="submit">Search</button>
+    <a asp-action="Index">Clear</a>
+</form>
+
+@if (TempData["Error"] is string error)
+{
+    <p role="alert">@error</p>
+}
+
+@if (signedIn)
+{
+    <h2>Add a major</h2>
+    <form asp-action="Save" method="post">
+        <label>Name <input name="name" required /></label>
+        <label>Description <textarea name="description"></textarea></label>
+        <button type="submit">Add</button>
+    </form>
+}
+else
+{
+    <p><a asp-controller="Home" asp-action="Login">Log in</a> to add, edit, or delete majors.</p>
+}
+
+<h2>Majors</h2>
+@if (Model.Count == 0)
+{
+    <p>No majors found.</p>
+}
+@foreach (var major in Model)
+{
+    <details>
+        <summary>@major.Name</summary>
+        <p>@major.Description</p>
+        @if (signedIn)
+        {
+            <form asp-action="Save" method="post">
+                <input type="hidden" name="id" value="@major.Id" />
+                <label>Name <input name="name" value="@major.Name" required /></label>
+                <label>Description <textarea name="description">@major.Description</textarea></label>
+                <button type="submit">Save changes</button>
+            </form>
+            <form asp-action="Delete" method="post" onsubmit="return confirm('Delete this major?');">
+                <input type="hidden" name="id" value="@major.Id" />
+                <button type="submit">Delete</button>
+            </form>
+        }
+    </details>
+}
