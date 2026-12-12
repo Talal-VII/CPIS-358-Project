@@ -47,11 +47,29 @@ if (nextBtn) {
     nextBtn.addEventListener("click", nextMajor);
 }
 
+// Email Check
+// a simple check: "@" not at the start, and a "." at least 2 characters after the "@"
+function isValidEmail(email) {
+    let at = email.indexOf("@");
+    let dot = email.lastIndexOf(".");
+
+    if (at < 1) {
+        return false;
+    } else if (dot < at + 2) {
+        return false;
+    } else if (dot == email.length - 1) {
+        return false;
+    } else {
+        return true;
+    }
+}
+
 // Sign Up Check
 let signupForm = document.getElementById("signupForm");
 
 function checkSignup(event) {
     let fullname = document.getElementById("fullname").value;
+    let email = document.getElementById("email").value.trim();
     let password = document.getElementById("password").value;
     let confirmPassword = document.getElementById("confirmPassword").value;
     let signupError = document.getElementById("signupError");
@@ -72,6 +90,12 @@ function checkSignup(event) {
     } else if (badName) {
         event.preventDefault();
         signupError.textContent = "Please enter a valid name.";
+    } else if (email == "") {
+        event.preventDefault();
+        signupError.textContent = "Please enter your email.";
+    } else if (isValidEmail(email) == false) {
+        event.preventDefault();
+        signupError.textContent = "Please enter a valid email.";
     } else if (password.length < 8) {
         event.preventDefault();
         signupError.textContent = "Password must be at least 8 characters.";
@@ -91,12 +115,22 @@ if (signupForm) {
 let loginForm = document.getElementById("loginForm");
 
 function checkLogin(event) {
+    let loginEmail = document.getElementById("loginEmail").value.trim();
     let loginPassword = document.getElementById("loginPassword").value;
     let loginError = document.getElementById("loginError");
 
     loginError.style.color = "red";
 
-    if (loginPassword.length < 8) {
+    if (loginEmail == "") {
+        event.preventDefault();
+        loginError.textContent = "Please enter your email.";
+    } else if (isValidEmail(loginEmail) == false) {
+        event.preventDefault();
+        loginError.textContent = "Please enter a valid email.";
+    } else if (loginPassword == "") {
+        event.preventDefault();
+        loginError.textContent = "Please enter your password.";
+    } else if (loginPassword.length < 8) {
         event.preventDefault();
         loginError.textContent = "Password must be at least 8 characters.";
     } else {
