@@ -4,27 +4,42 @@
     var signedIn = Context.Session.TryGetValue("email", out _);
 }
 <h1>Manage Majors</h1>
+<p>Search the majors, or log in to add, edit and delete them.</p>
 
-<form asp-action="Index" method="get">
-    <label for="q">Search by name</label>
-    <input id="q" name="q" value="@ViewBag.Query" />
-    <button type="submit">Search</button>
-    <a asp-action="Index">Clear</a>
-</form>
+<section class="card">
+    <h2>Search</h2>
+    <form asp-action="Index" method="get">
+        <label for="q">Search by name:</label>
+        <input type="text" id="q" name="q" value="@ViewBag.Query" />
+        <button type="submit">Search</button>
+        <a asp-action="Index">Clear</a>
+    </form>
+</section>
 
 @if (TempData["Error"] is string error)
 {
-    <p role="alert">@error</p>
+    <p role="alert" id="adminError">@error</p>
 }
 
 @if (signedIn)
 {
-    <h2>Add a major</h2>
-    <form asp-action="Save" method="post">
-        <label>Name <input name="name" required /></label>
-        <label>Description <textarea name="description"></textarea></label>
-        <button type="submit">Add</button>
-    </form>
+    <section class="card">
+        <h2>Add a major</h2>
+        <form asp-action="Save" method="post">
+            <label>
+                Name:
+                <input type="text" name="name" required />
+            </label>
+            <br />
+            <label>
+                Description:
+                <br />
+                <textarea name="description"></textarea>
+            </label>
+            <br />
+            <button type="submit">Add</button>
+        </form>
+    </section>
 }
 else
 {
@@ -38,20 +53,29 @@ else
 }
 @foreach (var major in Model)
 {
-    <details>
+    <details class="card">
         <summary>@major.Name</summary>
         <p>@major.Description</p>
         @if (signedIn)
         {
             <form asp-action="Save" method="post">
                 <input type="hidden" name="id" value="@major.Id" />
-                <label>Name <input name="name" value="@major.Name" required /></label>
-                <label>Description <textarea name="description">@major.Description</textarea></label>
+                <label>
+                    Name:
+                    <input type="text" name="name" value="@major.Name" required />
+                </label>
+                <br />
+                <label>
+                    Description:
+                    <br />
+                    <textarea name="description">@major.Description</textarea>
+                </label>
+                <br />
                 <button type="submit">Save changes</button>
             </form>
             <form asp-action="Delete" method="post" onsubmit="return confirm('Delete this major?');">
                 <input type="hidden" name="id" value="@major.Id" />
-                <button type="submit">Delete</button>
+                <button type="submit" class="deleteBtn">Delete</button>
             </form>
         }
     </details>

@@ -25,6 +25,7 @@
             <li><a asp-controller="Home" asp-action="MajorDetails">Major Details</a></li>
             <li><a asp-controller="Quiz" asp-action="Index">Quiz</a></li>
             <li><a asp-controller="Account" asp-action="Index">Account</a></li>
+            <li><a asp-controller="MajorAdmin" asp-action="Index">Manage Majors</a></li>
             @if (Context.Session.GetString("username") != null)
             {
                 <li><a asp-controller="Home" asp-action="Logout">Logout</a></li>

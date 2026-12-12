@@ -131,7 +131,8 @@ body.dark-mode #loginForm {
 
 body.dark-mode #signupError,
 body.dark-mode #loginError,
-body.dark-mode #quizError {
+body.dark-mode #quizError,
+body.dark-mode #adminError {
     color: #ff9999;
 }
 nav {
@@ -198,6 +199,34 @@ nav button {
 /* server error messages */
 #signupError,
 #loginError,
-#quizError {
+#quizError,
+#adminError {
     color: red;
+}
+
+/* Manage Majors page */
+textarea {
+    width: 100%;
+    max-width: 500px;
+    height: 80px;
+    box-sizing: border-box;
+    padding: 10px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+}
+
+summary {
+    color: #2e7d32;
+    font-weight: bold;
+    font-size: 18px;
+    padding: 10px 0;
+    cursor: pointer;
+}
+
+.deleteBtn {
+    background-color: #c62828;
+    margin-top: 8px;
 }

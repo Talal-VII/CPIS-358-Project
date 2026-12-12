@@ -81,7 +81,6 @@ public class HomeController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    [HttpPost]
     public IActionResult Login(string email, string pwd, [FromServices] MajorMateDbContext db)
     {
         var address = email?.Trim().ToLowerInvariant();
