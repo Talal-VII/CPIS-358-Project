@@ -1,0 +1,89 @@
+@model CompareTable?
+@{
+    ViewData["Title"] = "Compare";
+    var majors = (List<Major>)ViewBag.Majors;
+    var universities = (List<University>)ViewBag.Universities;
+    var programs = (List<MajorUniversity>)ViewBag.Programs;
+    string type = ViewBag.Type;
+    int[] ids = ViewBag.Ids;
+}
+
+<h1>Compare</h1>
+<p>Choose 2 or 3 and see them side by side.</p>
+
+<label for="compareType">What do you want to compare?</label>
+<select id="compareType">
+    <option value="majors" selected="@(type == "majors")">Majors</option>
+    <option value="universities" selected="@(type == "universities")">Universities</option>
+    <option value="programs" selected="@(type == "programs")">A major at different universities</option>
+</select>
+
+<p id="compareError">@ViewBag.Error</p>
+
+<!--script.js shows only one of these forms-->
+<form method="get" asp-controller="Compare" asp-action="Index" class="card compareForm" id="form-majors">
+    <h2>Majors</h2>
+    <input type="hidden" name="type" value="majors" />
+    @foreach (var major in majors)
+    {
+        <label><input type="checkbox" name="ids" value="@major.Id" checked="@(type == "majors" && ids.Contains(major.Id))" /> @major.Name</label>
+        <br />
+    }
+    <button type="submit">Compare</button>
+</form>
+
+<form method="get" asp-controller="Compare" asp-action="Index" class="card compareForm" id="form-universities">
+    <h2>Universities</h2>
+    <input type="hidden" name="type" value="universities" />
+    @foreach (var university in universities)
+    {
+        <label><input type="checkbox" name="ids" value="@university.Id" checked="@(type == "universities" && ids.Contains(university.Id))" /> @university.Name</label>
+        <br />
+    }
+    <button type="submit">Compare</button>
+</form>
+
+<form method="get" asp-controller="Compare" asp-action="Index" class="card compareForm" id="form-programs">
+    <h2>A major at different universities</h2>
+    <input type="hidden" name="type" value="programs" />
+    @foreach (var major in majors)
+    {
+        <p><strong>@major.Name</strong></p>
+        @foreach (var program in programs.Where(p => p.MajorId == major.Id))
+        {
+            <label><input type="checkbox" name="ids" value="@program.Id" checked="@(type == "programs" && ids.Contains(program.Id))" /> @universities.First(u => u.Id == program.UniversityId).Name</label>
+            <br />
+        }
+    }
+    <button type="submit">Compare</button>
+</form>
+
+@if (Model != null)
+{
+    <h2>Result</h2>
+    <div class="tableBox">
+        <table id="compareTable">
+            <thead>
+                <tr>
+                    <th></th>
+                    @foreach (var name in Model.Names)
+                    {
+                        <th>@name</th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var row in Model.Rows)
+                {
+                    <tr>
+                        <th>@row.Label</th>
+                        @foreach (var value in row.Values)
+                        {
+                            <td><partial name="_Lines" model="value" /></td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

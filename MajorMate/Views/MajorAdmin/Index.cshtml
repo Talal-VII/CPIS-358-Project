@@ -1,10 +1,18 @@
-@model IReadOnlyList<MajorMate.Models.Major>
+@model List<Major>
 @{
     ViewData["Title"] = "Manage Majors";
-    var signedIn = Context.Session.TryGetValue("email", out _);
 }
 <h1>Manage Majors</h1>
-<p>Search the majors, or log in to add, edit and delete them.</p>
+<p>Only the admin can see this page. Here you can add, edit and delete majors.</p>
+
+@if (TempData["Error"] is string error)
+{
+    <p role="alert" id="adminError">@error</p>
+}
+@if (TempData["Message"] is string message)
+{
+    <p role="status"><strong>@message</strong></p>
+}
 
 <section class="card">
     <h2>Search</h2>
@@ -16,35 +24,10 @@
     </form>
 </section>
 
-@if (TempData["Error"] is string error)
-{
-    <p role="alert" id="adminError">@error</p>
-}
-
-@if (signedIn)
-{
-    <section class="card">
-        <h2>Add a major</h2>
-        <form asp-action="Save" method="post">
-            <label>
-                Name:
-                <input type="text" name="name" required />
-            </label>
-            <br />
-            <label>
-                Description:
-                <br />
-                <textarea name="description"></textarea>
-            </label>
-            <br />
-            <button type="submit">Add</button>
-        </form>
-    </section>
-}
-else
-{
-    <p><a asp-controller="Home" asp-action="Login">Log in</a> to add, edit, or delete majors.</p>
-}
+<details class="card">
+    <summary>Add a new major</summary>
+    <partial name="_MajorForm" model="new Major()" />
+</details>
 
 <h2>Majors</h2>
 @if (Model.Count == 0)
@@ -55,28 +38,10 @@ else
 {
     <details class="card">
         <summary>@major.Name</summary>
-        <p>@major.Description</p>
-        @if (signedIn)
-        {
-            <form asp-action="Save" method="post">
-                <input type="hidden" name="id" value="@major.Id" />
-                <label>
-                    Name:
-                    <input type="text" name="name" value="@major.Name" required />
-                </label>
-                <br />
-                <label>
-                    Description:
-                    <br />
-                    <textarea name="description">@major.Description</textarea>
-                </label>
-                <br />
-                <button type="submit">Save changes</button>
-            </form>
-            <form asp-action="Delete" method="post" onsubmit="return confirm('Delete this major?');">
-                <input type="hidden" name="id" value="@major.Id" />
-                <button type="submit" class="deleteBtn">Delete</button>
-            </form>
-        }
+        <partial name="_MajorForm" model="major" />
+        <form asp-action="Delete" method="post" onsubmit="return confirm('Delete this major?');">
+            <input type="hidden" name="id" value="@major.Id" />
+            <button type="submit" class="deleteBtn">Delete</button>
+        </form>
     </details>
 }

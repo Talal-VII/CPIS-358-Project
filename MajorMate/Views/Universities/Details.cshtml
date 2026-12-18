@@ -1,0 +1,58 @@
+@model University
+@{
+    ViewData["Title"] = Model.Name;
+    var majors = (List<Major>)ViewBag.Majors;
+}
+
+<h1>@Model.Name</h1>
+
+<section class="card">
+    <h2>About</h2>
+    <ul>
+        <li><strong>City:</strong> <partial name="_Lines" model="Model.City" /></li>
+        <li><strong>Public or private:</strong> <partial name="_Lines" model="Model.Type" /></li>
+        <li><strong>Language of study:</strong> <partial name="_Lines" model="Model.Language" /></li>
+    </ul>
+    @if (Model.Website != "")
+    {
+        <p><a href="@Model.Website" target="_blank">Visit the university website</a></p>
+    }
+</section>
+
+<section class="card">
+    <h2>Majors offered</h2>
+    @if (majors.Count == 0)
+    {
+        <p>No majors added yet.</p>
+    }
+    <ul>
+        @foreach (var major in majors)
+        {
+            <li><a asp-controller="Home" asp-action="MajorDetails" asp-route-id="@major.Id">@major.Name</a></li>
+        }
+    </ul>
+</section>
+
+<section class="card">
+    <h2>Admission requirements</h2>
+    <partial name="_Lines" model="Model.Admission" />
+</section>
+
+<section class="card">
+    <h2>Fees and support</h2>
+    <ul>
+        <li><strong>Fees:</strong> <partial name="_Lines" model="Model.Fees" /></li>
+        <li><strong>Scholarships or support:</strong> <partial name="_Lines" model="Model.Support" /></li>
+    </ul>
+</section>
+
+<section class="card">
+    <h2>Graduate job results</h2>
+    <partial name="_Lines" model="Model.JobResults" />
+</section>
+
+<p><em>Fees and admission rules can change every year, so check the university website before you apply.</em></p>
+<p>
+    <a asp-controller="Compare" asp-action="Index">Compare with another university</a> |
+    <a asp-controller="Universities" asp-action="Index">Back to all universities</a>
+</p>

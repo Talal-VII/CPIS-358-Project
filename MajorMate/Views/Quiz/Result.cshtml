@@ -12,12 +12,20 @@
         <span class="badge">#@(i + 1)</span>
         <h2>@Model[i].Name - @Model[i].Percent%</h2>
         <p>@Model[i].Reason</p>
-        <p>
-            <a asp-controller="Home" asp-action="MajorDetails" asp-fragment="@Model[i].Section">Read more about @Model[i].Name</a>
-        </p>
+        @if (Model[i].MajorId != 0)
+        {
+            <p>
+                <a asp-controller="Home" asp-action="MajorDetails" asp-route-id="@Model[i].MajorId">Read more about @Model[i].Name</a>
+            </p>
+        }
     </article>
 }
 
 <p>
+    @if (Model[0].MajorId != 0 && Model[1].MajorId != 0)
+    {
+        <a href="/Compare?type=majors&ids=@Model[0].MajorId&ids=@Model[1].MajorId">Compare your top 2 majors</a>
+        <span> | </span>
+    }
     <a asp-controller="Quiz" asp-action="Index">Retake the quiz</a>
 </p>

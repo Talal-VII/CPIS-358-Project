@@ -1,0 +1,22 @@
+@model string
+@{
+    // every line in the text is one item
+    var lines = Model.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+}
+@if (lines.Length == 0)
+{
+    <span>Not added yet</span>
+}
+else if (lines.Length == 1)
+{
+    <span>@lines[0]</span>
+}
+else
+{
+    <ul>
+        @foreach (var line in lines)
+        {
+            <li>@line</li>
+        }
+    </ul>
+}

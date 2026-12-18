@@ -1,45 +1,35 @@
+@model List<Major>
 @{
     ViewData["Title"] = "Majors";
 }
 
 <h1>Majors</h1>
 <p>Explore the majors and read all about them!</p>
-<article class="card">
-    <span class="badge">CS</span>
-    <h2>Computer Science (CS)</h2>
-    <p>
-        Computer Science is all about how computers and software really work. It has a lot of math and
-        logic.
-    </p>
-    <p>
-        <a asp-controller="Home" asp-action="MajorDetails" asp-fragment="computer-science">Learn More</a>
-    </p>
-</article>
-<hr />
-<article class="card">
-    <span class="badge">IT</span>
-    <h2>Information Technology (IT)</h2>
-    <p>
-        IT is about the technology that companies use every day, like networks, servers and security.
-        Instead of building new software, you make sure everything runs well and stays safe. It is more
-        hands-on and has less theory than CS.
-    </p>
-    <p>
-        <a asp-controller="Home" asp-action="MajorDetails" asp-fragment="information-technology">Learn More</a>
-    </p>
-</article>
-<hr />
-<article class="card">
-    <span class="badge">IS</span>
-    <h2>Information Systems (IS)</h2>
-    <p>
-        Information Systems mixes technology with business. You learn how companies use systems and data to
-        work better and make decisions. You still code, but you also learn how to understand what a business
-        needs.
-    </p>
-    <p>
-        <a asp-controller="Home" asp-action="MajorDetails" asp-fragment="information-systems">Learn More</a>
-    </p>
-</article>
 
-<p><a asp-controller="MajorAdmin" asp-action="Index">Search and manage majors</a></p>
+<form method="get" asp-controller="Home" asp-action="Majors">
+    <label for="q">Search:</label>
+    <input type="text" id="q" name="q" value="@ViewBag.Query" placeholder="Computer Science" />
+    <button type="submit">Search</button>
+    <a asp-controller="Home" asp-action="Majors">Clear</a>
+</form>
+
+@if (Model.Count == 0)
+{
+    <p>No majors found.</p>
+}
+@foreach (var major in Model)
+{
+    <article class="card">
+        @if (major.Code != "")
+        {
+            <span class="badge">@major.Code</span>
+        }
+        <h2>@major.Name</h2>
+        <p>@major.Description</p>
+        <p>
+            <a asp-controller="Home" asp-action="MajorDetails" asp-route-id="@major.Id">Learn More</a>
+        </p>
+    </article>
+}
+
+<p><a asp-controller="Compare" asp-action="Index">Compare majors side by side</a></p>

@@ -63,14 +63,37 @@ public class HomeController : Controller
         return View();
     }
 
-    public IActionResult Majors()
+    // all majors, or only the ones that match the search
+    public IActionResult Majors(string? q, [FromServices] MajorMateDbContext db)
     {
-        return View();
+        ViewBag.Query = q;
+        var majors = db.Majors.ToList();
+
+        if (!string.IsNullOrWhiteSpace(q))
+        {
+            string word = q.Trim();
+            majors = db.Majors.Where(m => m.Name.Contains(word) || m.Code.Contains(word)).ToList();
+        }
+
+        return View(majors);
     }
 
-    public IActionResult MajorDetails()
+    // the page of one major
+    public IActionResult MajorDetails(int id, [FromServices] MajorMateDbContext db)
     {
-        return View();
+        var major = db.Majors.Find(id);
+        if (major == null)
+        {
+            return RedirectToAction("Majors");
+        }
+
+        // the universities that offer this major
+        ViewBag.Universities = db.MajorUniversities
+            .Where(x => x.MajorId == id)
+            .Select(x => x.University!)
+            .ToList();
+
+        return View(major);
     }
 
     [HttpGet]
@@ -95,8 +118,13 @@ public class HomeController : Controller
             return View();
         }
 
+        HttpContext.Session.Clear(); // remove the old user first
         SetSession("username", user.Name);
         SetSession("email", user.Email);
+        if (user.IsAdmin)
+        {
+            SetSession("isAdmin", "yes");
+        }
         return RedirectToAction("Index");
     }
 
@@ -132,6 +160,7 @@ public class HomeController : Controller
         db.Users.Add(user);
         db.SaveChanges();
 
+        HttpContext.Session.Clear(); // remove the old user first
         SetSession("username", user.Name);
         SetSession("email", user.Email);
         return RedirectToAction("Index");

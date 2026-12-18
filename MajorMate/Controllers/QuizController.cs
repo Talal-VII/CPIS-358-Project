@@ -13,7 +13,8 @@ public class QuizController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public IActionResult Index(string q1, string q2, string q3, string q4, string q5, string q6)
+    public IActionResult Index(string q1, string q2, string q3, string q4, string q5, string q6,
+        [FromServices] MajorMateDbContext db)
     {
         string[] answers = { q1, q2, q3, q4, q5, q6 };
 
@@ -62,24 +63,32 @@ public class QuizController : Controller
 
         QuizResult cs = new QuizResult();
         cs.Name = "Computer Science";
-        cs.Section = "computer-science";
         cs.Points = csPoints;
         cs.Reason = "You like computers, math and solving hard problems, so Computer Science fits you.";
         results.Add(cs);
 
         QuizResult it = new QuizResult();
         it.Name = "Information Technology";
-        it.Section = "information-technology";
         it.Points = itPoints;
         it.Reason = "You like working with devices and networks and fixing real problems, so Information Technology fits you.";
         results.Add(it);
 
         QuizResult infoSys = new QuizResult();
         infoSys.Name = "Information Systems";
-        infoSys.Section = "information-systems";
         infoSys.Points = isPoints;
         infoSys.Reason = "You like technology but also people and business, so Information Systems fits you.";
         results.Add(infoSys);
+
+        // find the id of every major, so we can link to its page
+        for (int i = 0; i < results.Count; i++)
+        {
+            string name = results[i].Name;
+            var major = db.Majors.FirstOrDefault(m => m.Name == name);
+            if (major != null)
+            {
+                results[i].MajorId = major.Id;
+            }
+        }
 
         // match score in % (6 questions in total)
         for (int i = 0; i < results.Count; i++)

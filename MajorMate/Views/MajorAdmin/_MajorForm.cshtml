@@ -1,0 +1,94 @@
+@model Major
+@{
+    var universities = (List<University>)ViewBag.Universities;
+    var links = (List<MajorUniversity>)ViewBag.Links;
+}
+<!--used for adding a new major and for editing an old one-->
+<form asp-controller="MajorAdmin" asp-action="Save" method="post" class="majorForm">
+    <input type="hidden" name="Id" value="@Model.Id" />
+    <label>
+        Name:
+        <br />
+        <input type="text" name="Name" value="@Model.Name" required />
+    </label>
+    <br />
+    <label>
+        Short name (like CS):
+        <br />
+        <input type="text" name="Code" value="@Model.Code" maxlength="5" />
+    </label>
+    <br />
+    <label>
+        Description (short, for the Majors page):
+        <br />
+        <textarea name="Description">@Model.Description</textarea>
+    </label>
+    <br />
+    <label>
+        Overview (long):
+        <br />
+        <textarea name="Overview">@Model.Overview</textarea>
+    </label>
+    <br />
+    <label>
+        How many years:
+        <br />
+        <input type="text" name="Years" value="@Model.Years" />
+    </label>
+    <p>In the next 4 boxes, write every item on a new line.</p>
+    <label>
+        Main courses:
+        <br />
+        <textarea name="Subjects">@Model.Subjects</textarea>
+    </label>
+    <br />
+    <label>
+        Skills you need:
+        <br />
+        <textarea name="SkillsNeeded">@Model.SkillsNeeded</textarea>
+    </label>
+    <br />
+    <label>
+        Skills you'll gain:
+        <br />
+        <textarea name="SkillsGained">@Model.SkillsGained</textarea>
+    </label>
+    <br />
+    <label>
+        Jobs:
+        <br />
+        <textarea name="Careers">@Model.Careers</textarea>
+    </label>
+    <br />
+    <label>
+        Who it fits:
+        <br />
+        <textarea name="GoodFit">@Model.GoodFit</textarea>
+    </label>
+    <br />
+    <label>
+        Who it doesn't fit:
+        <br />
+        <textarea name="BadFit">@Model.BadFit</textarea>
+    </label>
+    <br />
+    <label>
+        Employment rate:
+        <br />
+        <input type="text" name="EmploymentRate" value="@Model.EmploymentRate" />
+    </label>
+    <br />
+    <label>
+        Average pay:
+        <br />
+        <textarea name="AverageSalary">@Model.AverageSalary</textarea>
+    </label>
+    <p>Offered at:</p>
+    @foreach (var university in universities)
+    {
+        <label><input type="checkbox" name="universityIds" value="@university.Id" checked="@links.Any(x => x.MajorId == Model.Id && x.UniversityId == university.Id)" /> @university.Name</label>
+        <br />
+    }
+    <p class="formError"></p>
+    <button type="submit">Save</button>
+</form>

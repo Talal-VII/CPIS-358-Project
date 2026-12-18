@@ -230,3 +230,58 @@ summary {
     background-color: #c62828;
     margin-top: 8px;
 }
+
+/* Compare page */
+.tableBox {
+    overflow-x: auto; /* scroll the table on small screens */
+}
+
+#compareTable {
+    border-collapse: collapse;
+    width: 100%;
+    background-color: white;
+}
+
+#compareTable th,
+#compareTable td {
+    border: 1px solid #2e7d32;
+    padding: 10px 15px;
+    text-align: left;
+    vertical-align: top;
+    min-width: 120px;
+}
+
+#compareTable th {
+    background-color: #2e7d32;
+    color: white;
+}
+
+#compareTable ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+body.dark-mode #compareTable {
+    background-color: #2d2d2d;
+}
+
+#compareError,
+.formError {
+    color: red;
+}
+
+body.dark-mode #compareError,
+body.dark-mode .formError {
+    color: #ff9999;
+}
+
+/* move the nav links to a second line when there is no space */
+nav ul {
+    flex-wrap: wrap;
+}
+
+/* make the logo smaller on phones */
+header img {
+    max-width: 100%;
+    height: auto;
+}

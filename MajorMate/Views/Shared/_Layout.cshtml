@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -22,10 +22,15 @@
             <li><a asp-controller="Home" asp-action="Index">Home</a></li>
             <li><a asp-controller="Home" asp-action="About">About</a></li>
             <li><a asp-controller="Home" asp-action="Majors">Majors</a></li>
-            <li><a asp-controller="Home" asp-action="MajorDetails">Major Details</a></li>
+            <li><a asp-controller="Universities" asp-action="Index">Universities</a></li>
+            <li><a asp-controller="Compare" asp-action="Index">Compare</a></li>
             <li><a asp-controller="Quiz" asp-action="Index">Quiz</a></li>
             <li><a asp-controller="Account" asp-action="Index">Account</a></li>
-            <li><a asp-controller="MajorAdmin" asp-action="Index">Manage Majors</a></li>
+            @if (Context.Session.GetString("isAdmin") == "yes")
+            {
+                <li><a asp-controller="MajorAdmin" asp-action="Index">Manage Majors</a></li>
+                <li><a asp-controller="UniversityAdmin" asp-action="Index">Manage Universities</a></li>
+            }
             @if (Context.Session.GetString("username") != null)
             {
                 <li><a asp-controller="Home" asp-action="Logout">Logout</a></li>

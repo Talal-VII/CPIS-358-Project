@@ -1,0 +1,73 @@
+@model University
+@{
+    var majors = (List<Major>)ViewBag.Majors;
+    var links = (List<MajorUniversity>)ViewBag.Links;
+}
+<!--used for adding a new university and for editing an old one-->
+<form asp-controller="UniversityAdmin" asp-action="Save" method="post" class="universityForm">
+    <input type="hidden" name="Id" value="@Model.Id" />
+    <label>
+        Name:
+        <br />
+        <input type="text" name="Name" value="@Model.Name" required />
+    </label>
+    <br />
+    <label>
+        City:
+        <br />
+        <input type="text" name="City" value="@Model.City" required />
+    </label>
+    <br />
+    <label>
+        Public or private:
+        <br />
+        <select name="Type">
+            <option value="Public" selected="@(Model.Type == "Public")">Public</option>
+            <option value="Private" selected="@(Model.Type == "Private")">Private</option>
+        </select>
+    </label>
+    <br />
+    <label>
+        Language of study:
+        <br />
+        <input type="text" name="Language" value="@Model.Language" />
+    </label>
+    <br />
+    <label>
+        Admission requirements:
+        <br />
+        <textarea name="Admission">@Model.Admission</textarea>
+    </label>
+    <br />
+    <label>
+        Fees:
+        <br />
+        <input type="text" name="Fees" value="@Model.Fees" />
+    </label>
+    <br />
+    <label>
+        Scholarships or support:
+        <br />
+        <input type="text" name="Support" value="@Model.Support" />
+    </label>
+    <br />
+    <label>
+        Graduate job results:
+        <br />
+        <textarea name="JobResults">@Model.JobResults</textarea>
+    </label>
+    <br />
+    <label>
+        Website:
+        <br />
+        <input type="text" name="Website" value="@Model.Website" placeholder="https://www.kau.edu.sa" />
+    </label>
+    <p>Majors offered:</p>
+    @foreach (var major in majors)
+    {
+        <label><input type="checkbox" name="majorIds" value="@major.Id" checked="@links.Any(x => x.UniversityId == Model.Id && x.MajorId == major.Id)" /> @major.Name</label>
+        <br />
+    }
+    <p class="formError"></p>
+    <button type="submit">Save</button>
+</form>

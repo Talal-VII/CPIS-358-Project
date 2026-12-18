@@ -8,12 +8,20 @@ builder.Services.AddDbContext<MajorMateDbContext>(options =>
 builder.Services.AddControllersWithViews();
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession(options => {
-    options.IdleTimeout = TimeSpan.FromSeconds(300); // 5 mins
+    options.IdleTimeout = TimeSpan.FromMinutes(20); // 20 mins
     options.Cookie.IsEssential = true;
     options.Cookie.SameSite = SameSiteMode.Strict;
 });
 
 var app = builder.Build();
+
+// update the database tables and add the starting data
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<MajorMateDbContext>();
+    db.Database.Migrate();
+    SeedData.Add(db);
+}
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())

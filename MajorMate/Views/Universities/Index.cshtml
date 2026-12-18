@@ -1,0 +1,20 @@
+@model List<University>
+@{
+    ViewData["Title"] = "Universities";
+}
+
+<h1>Universities</h1>
+<p>See which universities offer these majors and what they ask for.</p>
+
+@foreach (var university in Model)
+{
+    <article class="card">
+        <h2>@university.Name</h2>
+        <p>@university.City - @university.Type</p>
+        <p>
+            <a asp-controller="Universities" asp-action="Details" asp-route-id="@university.Id">Learn More</a>
+        </p>
+    </article>
+}
+
+<p><a asp-controller="Compare" asp-action="Index">Compare universities side by side</a></p>
