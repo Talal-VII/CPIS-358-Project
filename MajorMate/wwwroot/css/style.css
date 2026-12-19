@@ -285,3 +285,8 @@ header img {
     max-width: 100%;
     height: auto;
 }
+
+/* long cookie values go to the next line */
+section.card li {
+    overflow-wrap: anywhere;
+}
